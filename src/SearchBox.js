@@ -1,12 +1,20 @@
 import React from "react";
+
 const SearchBox = ({ searchfield, searchchange }) => {
-    <div className="pa2">
-        <input 
-        className="pa3 ba b--green bg-lightest-blue"
+  // Log to confirm the component renders and props are passed
+  console.log("SearchBox rendered ->", { searchfield, hasHandler: !!searchchange });
+
+  // Return only the basic input — no extra HTML/CSS added
+  return (
+    <div>
+      <input
         type="search"
-        placeholder="search robots"
-        onChange={searchchange}
-        />
+        placeholder="Search robots"
+        value={searchfield}        // controlled input (keeps React in sync)
+        onChange={searchchange}    // required when using value
+      />
     </div>
-}
+  );
+};
+
 export default SearchBox;
